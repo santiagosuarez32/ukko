@@ -197,12 +197,12 @@ export default function AboutUs() {
             <div className="absolute inset-0 z-0">
               <img
                 src="/about-paneles.webp"
-                alt="Paneles Solares Ukko"
-                className="object-cover transition-transform duration-1000"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000"
                 loading="lazy"
               />
-              {/* Subtle gradient overlay to enhance depth */}
-              <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />
+              {/* Keep the photo visible while preserving CTA contrast on mobile. */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/40 lg:bg-gradient-to-r lg:from-black/20 lg:via-transparent lg:to-black/20" />
             </div>
 
             {/* Differential Value Card (White background) - Left Side */}
