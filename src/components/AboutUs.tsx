@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnimatedText } from "@/components/ui/AnimatedText";
@@ -66,7 +65,7 @@ export default function AboutUs() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header Section */}
         <div className="about-content mb-20">
-          <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-block border border-ukko-blue/20 px-6 py-2 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
+          <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-block border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
             Quiénes Somos
           </span>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
@@ -196,12 +195,11 @@ export default function AboutUs() {
           >
             {/* Background Image Container */}
             <div className="absolute inset-0 z-0">
-              <Image
+              <img
                 src="/about-paneles.webp"
                 alt="Paneles Solares Ukko"
-                fill
-                sizes="(max-width: 1024px) 100vw, 100vw"
                 className="object-cover transition-transform duration-1000"
+                loading="lazy"
               />
               {/* Subtle gradient overlay to enhance depth */}
               <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />

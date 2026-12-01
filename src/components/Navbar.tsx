@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -73,21 +72,21 @@ export default function Navbar() {
           ? "bg-ukko-blue border-b border-white/10 shadow-lg py-3" 
           : "bg-transparent border-b border-transparent py-5"
       }`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl mx-auto grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center">
           {/* Logo container - Left */}
-          <Link href="/" className="relative h-12 w-40 cursor-pointer z-[120]" onClick={(e) => handleNavClick(e, "/")}>
-            <Image
+          <Link href="/" className="relative z-[120] flex h-12 w-40 cursor-pointer items-center justify-center" onClick={(e) => handleNavClick(e, "/")}>
+            <img
               src="/logo-nav.webp"
               alt="Logo de Ukko Energy"
-              fill
-              sizes="(max-width: 768px) 160px, 160px"
-              className="object-contain object-left"
-              priority
+              width={128}
+              height={40}
+              className="h-10 w-32 object-contain object-center"
+              loading="eager"
             />
           </Link>
 
           {/* Links container - Center (Nudged Right more) */}
-          <div className="hidden md:flex flex-1 justify-center pl-32 gap-10 items-center text-lg font-medium text-white/90">
+          <div className="hidden md:flex justify-self-center gap-8 lg:gap-10 items-center text-lg font-medium text-white/90">
             {navLinks.slice(0, 5).map((link) => (
               <Link 
                 key={link.label}
@@ -101,7 +100,7 @@ export default function Navbar() {
           </div>
 
           {/* Button container - Right (Desktop) */}
-          <div className="hidden md:flex justify-end items-center gap-5">
+          <div className="hidden md:flex justify-self-end items-center gap-5">
             <div className="flex items-center gap-3">
               <a 
                 href="https://www.linkedin.com/company/ukko-energy-solutions" 
@@ -125,7 +124,7 @@ export default function Navbar() {
             <Link 
               href="/#contacto"
               onClick={(e) => handleNavClick(e, "/#contacto")}
-              className="text-base font-medium border-2 border-white/30 px-6 py-1.5 rounded-full hover:bg-white hover:text-ukko-blue transition-all text-white cursor-pointer"
+              className="text-sm font-medium border-2 border-white/30 px-4 py-1 rounded-full hover:bg-white hover:text-ukko-blue transition-all text-white cursor-pointer"
             >
               Contáctanos
             </Link>

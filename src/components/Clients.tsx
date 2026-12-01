@@ -5,9 +5,10 @@ import { useState } from "react";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 
-import Image from "next/image";
 
 const clientLogos = [
+  { src: "/carousel/secco-transparent.png", alt: "SECCO" },
+  ...[
   "/carousel/1.webp",
   "/carousel/2.webp",
   "/carousel/3.webp",
@@ -16,6 +17,7 @@ const clientLogos = [
   "/carousel/6.webp",
   "/carousel/7.webp",
   "/carousel/8.webp",
+  ].map((src, index) => ({ src, alt: `Client Logo ${index + 1}` })),
 ];
 
 // Double the list for seamless looping
@@ -25,15 +27,15 @@ export default function Clients() {
   const [triggerUnderline, setTriggerUnderline] = useState(false);
 
   return (
-    <section className="py-32 bg-white overflow-hidden border-t border-carbon/5">
-      <div className="max-w-7xl mx-auto px-6 mb-24">
+    <section className="pt-6 pb-20 md:pt-8 md:pb-24 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 mb-12">
         <div className="text-center">
-          <div className="flex flex-col items-center mb-12">
-            <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-block border border-ukko-blue/20 px-6 py-2 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
+          <div className="flex flex-col items-center mb-8">
+            <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-block border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
               Clientes
             </span>
             
-            <h2 className="text-3xl md:text-4xl lg:text-[48px] font-semibold mb-8 tracking-tight leading-[1.15] text-carbon flex flex-col items-center">
+            <h2 className="text-3xl md:text-4xl lg:text-[48px] font-semibold tracking-tight leading-[1.15] text-carbon flex flex-col items-center">
               <VerticalCutReveal
                 splitBy="characters"
                 staggerDuration={0.008}
@@ -98,12 +100,10 @@ export default function Clients() {
               key={index} 
               className="relative w-48 h-24 md:w-64 md:h-32 flex-shrink-0 opacity-80 hover:opacity-100 transition-all duration-500"
             >
-              <Image
-                src={logo}
-                alt={`Client Logo ${index + 1}`}
-                fill
-                sizes="(max-width: 768px) 192px, 256px"
-                className="object-contain"
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                className="absolute inset-0 h-full w-full object-contain"
                 loading="lazy"
               />
             </div>

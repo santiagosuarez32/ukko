@@ -58,7 +58,7 @@ const AnimatedText = React.forwardRef<HTMLDivElement, AnimatedTextProps>(
             height="12"
             viewBox="0 0 300 20"
             preserveAspectRatio="none"
-            className={cn("absolute -bottom-1 left-0 w-full", underlineClassName)}
+            className={cn("absolute -bottom-2 left-0 w-full", underlineClassName)}
           >
             <motion.path
               d={underlinePath}

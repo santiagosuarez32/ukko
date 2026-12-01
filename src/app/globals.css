@@ -64,11 +64,65 @@ body {
   overflow-x: hidden;
   font-family: 'Satoshi', sans-serif;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.06;
   letter-spacing: -0.02em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "blwf" on, "cv09" on, "cv03" on, "cv04" on, "cv11" on;
+}
+
+/* Compact editorial typography, with roomier leading reserved for long copy. */
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+}
+
+p {
+  line-height: 1.06 !important;
+  letter-spacing: -0.02em !important;
+}
+
+h1 { letter-spacing: -0.02em !important; }
+
+/* Shared enforcement also covers Tailwind leading-* utilities in cards. */
+[class*="leading-"] { line-height: 1.06 !important; }
+h2[class*="leading-"],
+h3[class*="leading-"],
+h4[class*="leading-"],
+h5[class*="leading-"],
+h6[class*="leading-"] { line-height: 1 !important; }
+
+/* Compact titles and copy inside reusable feature and service cards. */
+[class*="card"] p,
+[class*="Card"] p,
+article p { line-height: 1.06 !important; letter-spacing: -0.02em !important; }
+[class*="card"] h2,
+[class*="card"] h3,
+[class*="card"] h4,
+[class*="Card"] h2,
+[class*="Card"] h3,
+[class*="Card"] h4,
+article h2,
+article h3,
+article h4 { line-height: 1 !important; letter-spacing: -0.02em !important; }
+
+p + p {
+  margin-top: 0.9em;
+}
+
+/* Fine film grain, kept subtle so it does not soften the photographs. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
 
 /* Custom Utilities for GSAP */

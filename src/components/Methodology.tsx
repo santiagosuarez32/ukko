@@ -1,39 +1,37 @@
 "use client";
 
 import { useState, useRef } from "react";
-import Image from "next/image";
 import { LiquidReveal } from "@/components/ui/LiquidReveal";
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { AnimatedText } from "@/components/ui/AnimatedText";
+import { FiChevronRight } from "react-icons/fi";
 
 import { 
-  PiMagnifyingGlass, 
-  PiListChecks, 
+  PiMagnifyingGlass,
+  PiListChecks,
   PiSealCheck, 
-  PiLightbulb, 
-  PiGear, 
-  PiChartBar,
-  PiIdentificationCard,
-  PiShieldCheck,
+  PiLightbulb,
   PiPulse,
-  PiStrategy,
-  PiBookOpen,
-  PiClipboardText,
-  PiWrench,
   PiMapTrifold,
+  PiGear,
+  PiChartBar,
   PiPackage,
   PiFileText,
   PiWarehouse,
-  PiStack,
   PiBoat,
   PiGlobe,
   PiBuildings,
   PiTruck,
   PiArchive,
   PiWind,
-  PiDrop,
-  PiPlantLight
+  PiIdentificationCard,
+  PiShieldCheck,
+  PiStrategy,
+  PiBookOpen,
+  PiClipboardText,
+  PiWrench,
+  PiStack,
 } from "react-icons/pi";
 
 const methodologyData = [
@@ -199,9 +197,9 @@ const methodologyData = [
       "ISO 14001 - ISO 50001 - GRI - IFRS2"
     ],
     subCardsRight: [
-      { title: "Gestión del agua", icon: PiDrop, color: "text-blue-500" },
-      { title: "Gestión de residuos", icon: PiPlantLight, color: "text-emerald-500" },
-      { title: "Gestión de riesgo", icon: PiShieldCheck, color: "text-amber-500" }
+      { title: "Gestión del agua", iconSrc: "/icons/management-water.svg", color: "text-blue-500" },
+      { title: "Gestión de residuos", iconSrc: "/icons/management-recycling.svg", color: "text-emerald-500" },
+      { title: "Gestión de riesgo", iconSrc: "/icons/management-risk.svg", color: "text-amber-500" }
     ],
     alcances: [],
     planAccion: []
@@ -225,7 +223,7 @@ export default function Methodology() {
   const opacityEtapa3 = useTransform(scrollYProgress, [0.80, 0.90], [0, 1]);
 
   return (
-    <section ref={containerRef} id="methodology" className="py-32 px-6 bg-white overflow-hidden relative">
+    <section ref={containerRef} id="methodology" className="pt-32 pb-8 px-6 bg-white overflow-hidden relative">
       {/* Decorative background element */}
       <div className="absolute top-0 right-0 w-full h-full opacity-[0.03] pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-aquamarine blur-[120px]" />
@@ -235,7 +233,7 @@ export default function Methodology() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-left mb-24 max-w-4xl">
-          <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-block border border-ukko-blue/20 px-6 py-2 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
+          <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-block border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
             Metodología
           </span>
           
@@ -311,12 +309,13 @@ export default function Methodology() {
                   <div className={`${unit.id === "06" ? "max-w-6xl p-12 md:p-16" : "max-w-5xl p-8 md:p-10"} mx-auto ${unit.id === "06" ? "bg-[#1D2B33]" : "bg-[#6EA593]"} rounded-[32px] shadow-xl text-white relative z-10`}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                       <div>
-                        {unit.id !== "06" && <h4 className="text-xl md:text-2xl font-bold mb-6">Capacidades</h4>}
-                        <ul className="space-y-3">
+                        {unit.id !== "06" && <h4 className="mb-5 text-xl font-bold leading-none md:text-2xl">Capacidades</h4>}
+                        <ul className="space-y-2.5">
                           {unit.capacidades?.map((item: string, i: number) => (
-                            <li key={i} className={`flex items-start gap-3 text-white/90 ${unit.id === "06" ? "font-normal" : "font-medium"}`}>
-                              {unit.id !== "06" && <span className="text-white text-lg mt-0.5">•</span>}
-                              <span className={`${unit.id === "06" ? "text-xl md:text-2xl" : "text-base md:text-lg"} tracking-tight leading-snug`}>
+                            <li key={i} className={`flex items-start gap-2.5 text-white/90 ${unit.id === "06" ? "font-normal" : "font-medium"}`}>
+                              {unit.id === "04" && <span aria-hidden="true" className="mt-0.5 shrink-0 text-lg leading-none text-white">→</span>}
+                              {unit.id === "06" && <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />}
+                              <span className={`${unit.id === "06" ? "text-xl md:text-2xl" : "text-base md:text-lg"} tracking-tight leading-[1.06]`}>
                                 {item.split(/(\*\*.*?\*\*)/).map((part, index) => 
                                   part.startsWith('**') && part.endsWith('**') 
                                     ? <strong key={index} className="font-extrabold text-white">{part.slice(2, -2)}</strong>
@@ -328,12 +327,13 @@ export default function Methodology() {
                         </ul>
                       </div>
                       <div>
-                        {unit.id !== "06" && <h4 className="text-xl md:text-2xl font-bold mb-6">Objetivos</h4>}
-                        <ul className="space-y-3">
+                        {unit.id !== "06" && <h4 className="mb-5 text-xl font-bold leading-none md:text-2xl">Objetivos</h4>}
+                        <ul className="space-y-2.5">
                           {unit.objetivos?.map((item: string, i: number) => (
-                            <li key={i} className={`flex items-start gap-3 text-white/90 ${unit.id === "06" ? "font-normal" : "font-medium"}`}>
-                              {unit.id !== "06" && <span className="text-white text-lg mt-0.5">•</span>}
-                              <span className={`${unit.id === "06" ? "text-xl md:text-2xl" : "text-base md:text-lg"} tracking-tight leading-snug`}>
+                            <li key={i} className={`flex items-start gap-2.5 text-white/90 ${unit.id === "06" ? "font-normal" : "font-medium"}`}>
+                              {unit.id === "04" && <span aria-hidden="true" className="mt-0.5 shrink-0 text-lg leading-none text-white">→</span>}
+                              {unit.id === "06" && <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />}
+                              <span className={`${unit.id === "06" ? "text-xl md:text-2xl" : "text-base md:text-lg"} tracking-tight leading-[1.06]`}>
                                 {item.split(/(\*\*.*?\*\*)/).map((part, index) => 
                                   part.startsWith('**') && part.endsWith('**') 
                                     ? <strong key={index} className="font-extrabold text-white">{part.slice(2, -2)}</strong>
@@ -372,7 +372,7 @@ export default function Methodology() {
                               className="bg-white px-4 py-5 rounded-[20px] border-2 border-black/10 flex flex-col items-center justify-center text-center shadow-[0_15px_30px_-10px_rgba(0,0,0,0.3)] flex-1 min-w-[140px] relative overflow-hidden group"
                             >
                               <div className={`absolute top-0 left-0 w-full h-1 ${item.color.replace('text', 'bg')}`} />
-                              <item.icon className={`text-3xl ${item.color} mb-3 opacity-80 group-hover:scale-110 transition-transform`} />
+                              <img src={item.iconSrc} alt="" aria-hidden="true" className={`mb-3 h-8 w-8 object-contain opacity-80 group-hover:scale-110 transition-transform ${item.color}`} />
                               <span className="text-base md:text-lg font-bold text-black tracking-tight leading-tight">
                                 {item.title}
                               </span>
@@ -384,12 +384,10 @@ export default function Methodology() {
 
                     {/* Subtle U Logo Accent */}
                     <div className="absolute bottom-6 right-8 w-12 h-12 opacity-80 pointer-events-none">
-                      <Image 
+                      <img
                         src="/logo-u.webp" 
                         alt="Ukko U" 
-                        fill 
-                        sizes="48px"
-                        className="object-contain brightness-0 invert"
+                        className="h-full w-full object-contain brightness-0 invert"
                       />
                     </div>
                   </div>
@@ -419,11 +417,10 @@ export default function Methodology() {
 
                         {/* Subtle U Logo Accent */}
                         <div className="absolute bottom-6 right-8 w-10 h-10 opacity-30 pointer-events-none">
-                          <Image 
+                          <img
                             src="/logo-u.webp" 
                             alt="Ukko U" 
-                            fill 
-                            className="object-contain brightness-0 invert"
+                            className="h-full w-full object-contain brightness-0 invert"
                           />
                         </div>
                       </motion.div>
@@ -484,11 +481,10 @@ export default function Methodology() {
                     <div className="bg-[#25524B] rounded-[32px] p-10 md:p-14 relative overflow-hidden group z-10">
                       {/* Subtle U Logo Accent */}
                       <div className="absolute bottom-6 right-8 w-12 h-12 opacity-80 pointer-events-none">
-                        <Image 
+                        <img
                           src="/logo-u.webp" 
                           alt="Ukko U" 
-                          fill 
-                          className="object-contain brightness-0 invert"
+                          className="h-full w-full object-contain brightness-0 invert"
                         />
                       </div>
 
@@ -720,12 +716,10 @@ export default function Methodology() {
                               </div>
                             )}
                             <div className="relative w-10 h-10 md:w-12 md:h-12 mb-3">
-                              <Image 
+                              <img
                                 src="/logo-u.webp" 
                                 alt="Logo U" 
-                                fill 
-                                sizes="48px"
-                                className="object-contain brightness-0 invert opacity-90"
+                                className="h-full w-full object-contain brightness-0 invert opacity-90"
                               />
                             </div>
                             <h5 className="text-[18px] md:text-xl font-bold text-white leading-tight px-2 mb-4">{alcance.title}</h5>
@@ -801,8 +795,8 @@ export default function Methodology() {
                           </span>
 
                           {/* Large Icon - Top Center Border */}
-                          <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-20" style={{ color: 'url(#icon-gradient)' }}>
-                            <step.icon size={64} strokeWidth={1} fill="url(#icon-gradient)" />
+                          <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-20">
+                            <step.icon size={64} strokeWidth={1} fill="url(#icon-gradient)" aria-hidden="true" />
                           </div>
 
                           <h5 className="text-[18px] md:text-xl font-bold text-carbon mb-3 text-center leading-tight">{step.title}</h5>
@@ -816,10 +810,8 @@ export default function Methodology() {
 
                         {/* Connector Arrow (Desktop) */}
                         {idx < unit.planAccion.length - 1 && (
-                          <div className="hidden lg:block absolute top-1/2 -right-3 -translate-y-1/2 text-carbon/5">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
+                          <div className="hidden lg:block absolute top-1/2 -right-3 -translate-y-1/2 text-carbon/30">
+                            <FiChevronRight size={20} aria-hidden="true" />
                           </div>
                         )}
                       </div>

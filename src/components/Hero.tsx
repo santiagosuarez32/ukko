@@ -11,22 +11,19 @@ export default function Hero({ title }: HeroProps) {
   return (
     <section className="relative min-h-[90vh] md:min-h-screen flex flex-col items-center justify-center text-center px-6 pt-36 md:pt-40 pb-20 overflow-hidden">
       {/* Background with smoother non-linear easing mask */}
-      <div 
-        className="absolute inset-0 z-0" 
-        style={{ 
-          maskImage: 'linear-gradient(to bottom, black 0%, black 55%, rgba(0,0,0,0.98) 65%, rgba(0,0,0,0.85) 75%, rgba(0,0,0,0.6) 84%, rgba(0,0,0,0.3) 92%, rgba(0,0,0,0.1) 97%, transparent 100%)', 
-          WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 55%, rgba(0,0,0,0.98) 65%, rgba(0,0,0,0.85) 75%, rgba(0,0,0,0.6) 84%, rgba(0,0,0,0.3) 92%, rgba(0,0,0,0.1) 97%, transparent 100%)' 
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          maskImage: "linear-gradient(to bottom, black 0%, black 55%, rgba(0,0,0,0.98) 65%, rgba(0,0,0,0.85) 75%, rgba(0,0,0,0.6) 84%, rgba(0,0,0,0.3) 92%, rgba(0,0,0,0.1) 97%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, rgba(0,0,0,0.98) 65%, rgba(0,0,0,0.85) 75%, rgba(0,0,0,0.6) 84%, rgba(0,0,0,0.3) 92%, rgba(0,0,0,0.1) 97%, transparent 100%)",
         }}
       >
-        <LiquidReveal
+        <img
           src="/hero-3.webp"
           alt="Fondo de Energía Renovable"
-          fill
-          containerClassName="w-full h-full"
-          className="object-cover object-[center_40%] opacity-90"
-          priority
-          delay={0.1}
-          sizes="100vw"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          fetchPriority="high"
+          loading="eager"
         />
         <div className="absolute inset-0 bg-black/45"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60"></div>
@@ -34,7 +31,7 @@ export default function Hero({ title }: HeroProps) {
 
       <div className="relative z-10 w-full max-w-5xl flex flex-col items-center mb-10 -translate-y-4 md:-translate-y-4">
         {/* Subheadline */}
-        <span className="hero-subheadline text-sm font-normal tracking-[-0.02em] text-white mb-4 inline-block border border-white px-3 py-1.5 rounded-full bg-transparent z-20 relative">
+        <span className="hero-subheadline text-sm font-normal tracking-[-0.02em] text-white mb-4 inline-block border border-white px-2.5 py-1 rounded-full bg-transparent z-20 relative">
           Liderando la transición energética
         </span>
 
@@ -52,7 +49,7 @@ export default function Hero({ title }: HeroProps) {
         </h1>
 
         {/* Description Text */}
-        <p className="hero-text text-xl md:text-[26px] text-white/90 mb-8 md:mb-10 max-w-4xl mx-auto font-normal leading-[1.6] tracking-[-0.02em] drop-shadow-md md:whitespace-nowrap">
+        <p className="hero-text text-xl md:text-[26px] text-white/90 mb-8 md:mb-10 max-w-4xl mx-auto font-normal leading-[1.06] tracking-[-0.02em] drop-shadow-md md:whitespace-nowrap">
           Soluciones inteligentes para el desarrollo de negocios sostenibles
         </p>
 
@@ -61,13 +58,13 @@ export default function Hero({ title }: HeroProps) {
           <a 
             href="/pdfs/UKKO ENERGY - BROCHURE.pdf" 
             download
-            className="ukko-button flex-1 md:flex-none md:w-72 px-5 py-3 md:py-3.5 rounded-full font-medium tracking-normal text-[12px] sm:text-[13px] md:text-[18px] leading-[1.2] shadow-xl flex items-center justify-center gap-2 md:gap-3 group cursor-pointer whitespace-nowrap"
+            className="ukko-button flex-1 md:flex-none md:w-72 px-4 py-2.5 md:py-3 rounded-full font-medium tracking-normal text-[12px] sm:text-[13px] md:text-[18px] leading-[1.2] shadow-xl flex items-center justify-center gap-2 md:gap-3 group cursor-pointer whitespace-nowrap"
           >
             Descargar Brochure <FiDownload className="group-hover:translate-y-0.5 transition-transform" size={18} />
           </a>
           <button 
             onClick={() => (window as any).lenis?.scrollTo('#unidades', { duration: 2 })}
-            className="flex-1 md:flex-none md:w-56 py-3 md:py-3.5 rounded-full font-medium tracking-normal text-[13px] md:text-[18px] leading-[1.2] border border-white/50 text-white hover:bg-white hover:text-ukko-blue transition-all cursor-pointer"
+            className="flex-1 md:flex-none md:w-56 py-2.5 md:py-3 rounded-full font-medium tracking-normal text-[13px] md:text-[18px] leading-[1.2] border border-white/50 text-white hover:bg-white hover:text-ukko-blue transition-all cursor-pointer"
           >
             Conocer Servicios
           </button>

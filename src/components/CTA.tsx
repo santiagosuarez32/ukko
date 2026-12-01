@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { AnimatedText } from "@/components/ui/AnimatedText";
 import { useState } from "react";
@@ -12,7 +11,7 @@ export default function CTA({ className }: { className?: string }) {
   return (
     <section id="contacto" className={`py-32 px-6 bg-white relative overflow-hidden border-t border-carbon/5 ${className}`}>
       <div className="max-w-7xl mx-auto relative z-10">
-        <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-block border border-ukko-blue/20 px-6 py-2 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
+        <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-block border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
           Contacto
         </span>
         
@@ -52,7 +51,7 @@ export default function CTA({ className }: { className?: string }) {
             </h2>
           </div>
           <div className="lg:w-full">
-            <p className="text-lg md:text-[20px] text-carbon/70 font-medium leading-relaxed tracking-tight">
+            <p className="text-lg md:text-[20px] text-carbon/70 font-medium !leading-[1.06] tracking-tight">
               Agendá una reunión con nuestro equipo para explorar cómo podemos <span className="font-bold text-carbon">viabilizar sus objetivos</span> de sostenibilidad y eficiencia energética.
             </p>
           </div>
@@ -64,15 +63,15 @@ export default function CTA({ className }: { className?: string }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative h-[450px] md:h-[550px] rounded-[48px] shadow-2xl overflow-hidden flex items-center justify-end p-8 md:p-14"
+          className="relative h-[450px] md:h-[550px] rounded-[48px] shadow-2xl overflow-hidden flex items-center justify-end p-6 md:p-10"
         >
           {/* Background Image Container */}
           <div className="absolute inset-0 z-0">
-            <Image
+            <img
               src="/energy-2.webp"
               alt="Ukko Energy Future"
-              fill
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover object-[center_72%]"
+              loading="lazy"
             />
             {/* Darker overlay for depth */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
@@ -81,7 +80,7 @@ export default function CTA({ className }: { className?: string }) {
 
           {/* Contact Card (Floating Glassmorphism) */}
           <div className="w-full lg:w-[400px] relative z-10">
-            <div className="bg-[#2D5A50]/40 backdrop-blur-xl p-10 rounded-[40px] shadow-2xl border border-white/20 flex flex-col gap-8 relative overflow-hidden group">
+            <div className="bg-[#2D5A50]/40 backdrop-blur-xl p-7 md:p-8 rounded-[32px] shadow-2xl border border-white/20 flex flex-col gap-6 relative overflow-hidden group">
               {/* Decorative Internal Glow */}
               <div className="absolute -top-20 -right-20 w-40 h-40 bg-emerald/20 blur-3xl rounded-full" />
               
@@ -95,7 +94,7 @@ export default function CTA({ className }: { className?: string }) {
               <div className="relative z-10">
                 <a 
                   href="mailto:contacto@ukkoenergy.com" 
-                  className="w-full py-4 px-3 sm:px-6 rounded-2xl bg-white text-[#2D5A50] font-semibold text-[13px] sm:text-base flex items-center justify-center gap-2 sm:gap-3 hover:bg-emerald hover:text-white transition-all shadow-xl active:scale-[0.98] group whitespace-nowrap"
+                  className="w-full py-3 px-3 sm:px-5 rounded-xl bg-white text-[#2D5A50] font-semibold text-[13px] sm:text-base flex items-center justify-center gap-2 sm:gap-3 hover:bg-emerald hover:text-white transition-all shadow-xl active:scale-[0.98] group whitespace-nowrap"
                 >
                   contacto@ukkoenergy.com
                   <span className="group-hover:translate-x-1 transition-transform shrink-0">→</span>

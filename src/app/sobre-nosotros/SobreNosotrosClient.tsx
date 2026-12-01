@@ -3,7 +3,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
-import Image from "next/image";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { LiquidReveal } from "@/components/ui/LiquidReveal";
 import { AnimatedText } from "@/components/ui/AnimatedText";
@@ -110,7 +109,7 @@ export default function SobreNosotros() {
             {/* Left: YouTube Highlight */}
             <div className="lg:col-span-8 flex flex-col">
               <div className="mb-12">
-                <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-flex items-center gap-2 border border-ukko-blue/20 px-6 py-2 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
+                <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-flex items-center gap-2 border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-ukko-blue/5 backdrop-blur-sm">
                   <FiYoutube className="text-red-600 text-xl" /> YouTube
                 </span>
                 <h2 className="text-4xl font-bold text-carbon mb-6 tracking-tight">Ukko Energy <br /> en YouTube</h2>
@@ -133,12 +132,11 @@ export default function SobreNosotros() {
                   rel="noopener noreferrer"
                   className="relative block aspect-video rounded-[32px] overflow-hidden group cursor-pointer shadow-xl"
                 >
-                  <Image
+                  <img
                     src="https://i.ytimg.com/vi/rqbIq9DJaj8/hqdefault.jpg"
                     alt="SUMMIT Sostenibilidad y Negocios"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 66vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300" />
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -166,12 +164,11 @@ export default function SobreNosotros() {
                       rel="noopener noreferrer"
                       className="relative aspect-video rounded-[24px] overflow-hidden group cursor-pointer shadow-md"
                     >
-                      <Image
+                  <img
                         src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                         alt={video.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 20vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
                       />
                       <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors duration-300" />
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -186,7 +183,7 @@ export default function SobreNosotros() {
             {/* Right: LinkedIn Highlight (Enlarged) */}
             <div className="lg:col-span-4 flex flex-col gap-6 pt-0">
               <div className="bg-ukko-blue/5 p-8 rounded-[32px] border border-ukko-blue/10 flex flex-col h-full justify-center">
-                <span className="text-base md:text-lg font-bold tracking-tight text-ukko-blue mb-8 inline-flex items-center gap-2 border border-ukko-blue/20 px-6 py-2 rounded-full bg-white/50 backdrop-blur-sm">
+                <span className="text-sm md:text-base font-bold tracking-tight text-ukko-blue mb-6 inline-flex items-center gap-2 border border-ukko-blue/20 px-4 py-1.5 rounded-full bg-white/50 backdrop-blur-sm">
                   <FiLinkedin className="text-blue-700 text-xl" /> LinkedIn
                 </span>
                 <h3 className="text-3xl font-bold text-carbon mb-4 tracking-tight leading-tight">Conectá con <br /> nuestra red profesional</h3>
